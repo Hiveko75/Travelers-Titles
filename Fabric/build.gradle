@@ -6,8 +6,13 @@ plugins {
 }
 
 repositories {
-    maven { url "https://maven.shedaniel.me/" }
-    maven { url "https://maven.terraformersmc.com/releases/" }
+    // Cloth Config and Mod Menu, the same files that players download
+    exclusiveContent {
+        forRepository {
+            maven { url "https://api.modrinth.com/maven" }
+        }
+        filter { includeGroup "maven.modrinth" }
+    }
 }
 
 dependencies {
@@ -20,10 +25,10 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
     // ClothConfig
-    implementation "me.shedaniel.cloth:cloth-config-fabric:${project.clothconfig_version_fabric}"
+    implementation "maven.modrinth:cloth-config:${project.clothconfig_version_fabric}+fabric"
 
     // ModMenu
-    implementation("com.terraformersmc:modmenu:${project.modmenu_version_fabric}") { transitive = false }
+    implementation "maven.modrinth:modmenu:${project.modmenu_version_fabric}"
 }
 
 loom {

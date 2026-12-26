@@ -39,4 +39,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = 'travelerstitles'
-include("Common", "Fabric", "NeoForge")
+// This branch is Fabric only: the NeoForge part has not been ported to 26.4.
+include("Common", "Fabric")

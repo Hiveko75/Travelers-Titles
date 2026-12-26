@@ -6,7 +6,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedList;
@@ -73,7 +72,7 @@ public class TitleRenderer<T> {
                 opacity = (int) (age * 255.0F / (float) titleFadeOutTicks);
             }
 
-            opacity = Mth.clamp(opacity, 0, 255);
+            opacity = Math.clamp(opacity, 0, 255);
             if (opacity > 8) {
                 // Isolate translate/scale from the rest of Gui rendering (Fabric injects into shared GuiGraphics).
                 guiGraphics.pose().pushMatrix();
